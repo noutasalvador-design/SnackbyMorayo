@@ -4,13 +4,13 @@ import { useEffect, useState } from "react";
 type Settings=Record<string,string>;
 const groups:{title:string;description:string;fields:{key:string;label:string;type?:"image"|"color"|"textarea"}[]}[]=[
  {title:"Identité et navigation",description:"Nom de la marque, bandeau supérieur et liens du menu.",fields:[
-  {key:"brand_name",label:"Nom de la boutique"},{key:"brand_tag",label:"Signature sous le nom"},{key:"top_line",label:"Bandeau supérieur",type:"textarea"},
+  {key:"brand_name",label:"Nom de la boutique"},{key:"brand_logo_image",label:"Logo (facultatif)",type:"image"},{key:"brand_tag",label:"Signature sous le nom"},{key:"header_cta",label:"Bouton de commande dans le menu"},{key:"top_line",label:"Bandeau supérieur",type:"textarea"},
   {key:"nav_home",label:"Menu : accueil"},{key:"nav_catalog",label:"Menu : catalogue"},{key:"nav_bulk",label:"Menu : commandes en gros"},{key:"nav_events",label:"Menu : événements"},{key:"nav_delivery",label:"Menu : livraison"},{key:"nav_order",label:"Menu : commander"}]},
  {title:"Accueil et bannière principale",description:"Tous les textes et la grande photo du premier écran.",fields:[
   {key:"hero_eyebrow",label:"Petit titre"},{key:"hero_title",label:"Titre principal — première partie"},{key:"hero_highlight",label:"Titre principal — partie mise en valeur"},{key:"hero_description",label:"Description",type:"textarea"},
-  {key:"hero_cta_catalog",label:"Bouton catalogue"},{key:"hero_cta_order",label:"Bouton commande"},{key:"hero_price",label:"Texte du prix d’appel"},{key:"hero_image",label:"Photo principale",type:"image"}]},
+  {key:"hero_cta_catalog",label:"Bouton catalogue"},{key:"hero_cta_order",label:"Bouton commande"},{key:"hero_price",label:"Texte du prix d’appel"},{key:"hero_stamp_value",label:"Texte du macaron"},{key:"hero_stamp_label",label:"Libellé du macaron"},{key:"hero_note",label:"Petite ligne sous les boutons",type:"textarea"},{key:"hero_image",label:"Photo principale",type:"image"}]},
  {title:"Catalogue",description:"Présentation du catalogue. Les produits, prix et photos individuelles se gèrent dans l’onglet Catalogue.",fields:[
-  {key:"catalog_eyebrow",label:"Petit titre"},{key:"catalog_title",label:"Titre"},{key:"catalog_description",label:"Description",type:"textarea"},{key:"catalog_notice",label:"Note sous les produits",type:"textarea"}]},
+  {key:"catalog_eyebrow",label:"Petit titre"},{key:"catalog_title",label:"Titre"},{key:"catalog_description",label:"Description",type:"textarea"},{key:"catalog_notice",label:"Note sous les produits",type:"textarea"},{key:"product_cta",label:"Bouton de chaque produit"}]},
  {title:"Commandes en gros",description:"Textes et bouton de la section dédiée aux commandes en quantité.",fields:[
   {key:"bulk_eyebrow",label:"Petit titre"},{key:"bulk_title",label:"Titre"},{key:"bulk_description",label:"Description",type:"textarea"},{key:"bulk_detail",label:"Ligne complémentaire"},{key:"bulk_cta",label:"Texte du bouton"}]},
  {title:"Fêtes et cérémonies",description:"Contenu et photo de la section événements.",fields:[
@@ -21,8 +21,9 @@ const groups:{title:string;description:string;fields:{key:string;label:string;ty
   {key:"feature1_title",label:"Bloc 1 — titre"},{key:"feature1_description",label:"Bloc 1 — description",type:"textarea"},{key:"feature2_title",label:"Bloc 2 — titre"},{key:"feature2_description",label:"Bloc 2 — description",type:"textarea"},
   {key:"feature3_title",label:"Bloc 3 — titre"},{key:"feature3_description",label:"Bloc 3 — description",type:"textarea"},{key:"feature4_title",label:"Bloc 4 — titre"},{key:"feature4_description",label:"Bloc 4 — description",type:"textarea"}]},
  {title:"Pied de page et contacts",description:"Coordonnées utilisées sur la page et les boutons WhatsApp.",fields:[
-  {key:"footer_description",label:"Texte de présentation",type:"textarea"},{key:"footer_nav_title",label:"Titre navigation"},{key:"footer_contact_title",label:"Titre contact"},{key:"footer_tagline",label:"Signature du pied de page"},
+  {key:"footer_description",label:"Texte de présentation",type:"textarea"},{key:"footer_business_line",label:"Ligne commerciale du pied de page"},{key:"floating_cta",label:"Texte du bouton WhatsApp flottant"},{key:"footer_nav_title",label:"Titre navigation"},{key:"footer_contact_title",label:"Titre contact"},{key:"footer_tagline",label:"Signature du pied de page"},
   {key:"whatsapp_phone",label:"Numéro WhatsApp (indicatif pays inclus, chiffres seulement)"},{key:"contact_display",label:"Numéro affiché"},{key:"copyright",label:"Mention de copyright"}]},
+ {title:"Page de commande",description:"Personnalise le titre, le texte et les petits repères de la page de commande.",fields:[{key:"order_title_line1",label:"Titre — première ligne"},{key:"order_title_line2",label:"Titre — deuxième ligne"},{key:"order_description",label:"Description",type:"textarea"},{key:"order_perk1",label:"Repère 1"},{key:"order_perk2",label:"Repère 2"},{key:"order_perk3",label:"Repère 3"}]},
  {title:"Couleurs de la boutique",description:"Choisis les couleurs principales. Les changements s’appliquent à la boutique.",fields:[
   {key:"color_forest",label:"Vert principal",type:"color"},{key:"color_gold",label:"Doré",type:"color"},{key:"color_coral",label:"Corail",type:"color"},{key:"color_cream",label:"Fond crème",type:"color"}]}
 ];
