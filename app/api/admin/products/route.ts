@@ -16,10 +16,10 @@ export async function POST(request: Request) {
     const slug = String(b.slug || "").trim().toLowerCase();
     const description = String(b.description || "").trim();
     const imageUrl = String(b.image_url || "").trim();
-    const retail = Number(b.retail_price_xof);
+    const retail = b.retail_price_xof === "" || b.retail_price_xof == null ? null : Number(b.retail_price_xof);
     const wholesale = b.wholesale_price_xof === "" || b.wholesale_price_xof == null ? null : Number(b.wholesale_price_xof);
     const minQty = Number(b.wholesale_min_quantity || 12);
-    if (!name || !/^[a-z0-9-]+$/.test(slug) || !Number.isInteger(retail) || retail < 0 || (wholesale !== null && (!Number.isInteger(wholesale) || wholesale < 0)) || !Number.isInteger(minQty) || minQty < 1) {
+    if (!name || !/^[a-z0-9-]+$/.test(slug) || (retail !== null && (!Number.isInteger(retail) || retail < 0)) || (wholesale !== null && (!Number.isInteger(wholesale) || wholesale < 0)) || !Number.isInteger(minQty) || minQty < 1) {
       return NextResponse.json({ ok: false, message: "Vérifie le nom, l’identifiant et les prix." }, { status: 400 });
     }
     const result = await db.query(
