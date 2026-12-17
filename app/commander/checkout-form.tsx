@@ -11,7 +11,7 @@ export default function CheckoutForm({products}:{products:Product[]}){
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setDone("");try{
   if(!chosen.length)throw new Error("Ajoute au moins une boisson au panier.");
   if(chosen.some(p=>p.unit===null))throw new Error("Le prix de l’un des produits doit d’abord être confirmé par SnackbyMorayo.");
-  const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,items:chosen.map(p=>({product_id:p.id,quantity:p.quantity}))})});
+  const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...form,order_type:chosen.some(p=>p.quantity>=p.wholesale_min_quantity&&p.wholesale_price_xof!==null)?"wholesale":"retail",items:chosen.map(p=>({product_id:p.id,quantity:p.quantity}))})});
   const d=await r.json();if(!r.ok)throw new Error(d.message||"Commande impossible.");
   if(form.payment_method==="saspay"){
    const pay=await fetch("/api/saspay/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_id:d.order.id})});
