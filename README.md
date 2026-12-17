@@ -33,7 +33,7 @@ node -e 'const c=require("crypto");const p=process.argv[1];const s=c.randomBytes
 ```
 Copier uniquement la sortie dans la variable privée `ADMIN_PASSWORD_HASH` de Vercel.
 
-L'administration actuelle permet de créer, modifier, activer et désactiver les produits, régler les prix de détail et de gros, changer l'adresse de la photo, consulter les commandes et faire évoluer leur statut de préparation/livraison.
+L'administration permet de modifier les textes de toutes les sections de la boutique et de la page de commande, le menu, le logo, les couleurs, les coordonnées, les photos de bannière et d'événement, les photos individuelles du catalogue, les prix, les produits et les commandes. Accès privé sur `/admin/login`. Les paramètres éditoriaux sont créés automatiquement dans la table `site_settings` au premier chargement.
 
 ## Commandes et paiements
 - `/commander` : panier, coordonnées et choix du paiement.
@@ -45,7 +45,7 @@ L'administration actuelle permet de créer, modifier, activer et désactiver les
 Dans SasPay, configurer le webhook vers `https://VOTRE-DOMAINE/api/saspay/callback`. Le code attend l'événement `transaction.success` et les en-têtes `X-Webhook-Signature`, `X-Webhook-Timestamp`, `X-Webhook-Event`. Confirmer ces paramètres avec le tableau de bord marchand SasPay avant les paiements réels.
 
 ## Variables Vercel
-Configurer les variables de `.env.example` dans Vercel. Ne jamais committer de secrets. Après ajout ou modification des variables, redéployer le projet.
+Configurer les variables de `.env.example` dans Vercel. Pour le téléversement direct des photos, créer un stockage Vercel Blob depuis le tableau de bord Vercel et ajouter sa variable `BLOB_READ_WRITE_TOKEN`. Sans ce jeton, l'administrateur peut toujours coller une URL d'image hébergée ailleurs. Ne jamais committer de secrets. Après ajout ou modification des variables, redéployer le projet.
 
 ## Photos
 Les photos initiales sont des illustrations externes distinctes par boisson et ne prétendent pas représenter les bouteilles exactes de SnackbyMorayo. Les URL d'images sont remplaçables dans l'administration.
