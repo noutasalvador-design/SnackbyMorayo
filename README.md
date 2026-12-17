@@ -5,25 +5,47 @@ Boutique e-commerce Next.js de boissons locales, Made in Bénin.
 ## Stack
 - Next.js App Router
 - Neon PostgreSQL
-- SasPay (Mobile Money checkout)
+- SasPay pour Mobile Money
 - Vercel
 
 ## Développement
 ```bash
 npm install
 npm run dev
+npm run typecheck
+npm run build
 ```
 
-## Base de données
+## Base Neon
 1. Créer une base PostgreSQL sur Neon.
-2. Exécuter le fichier `database/schema.sql` dans le SQL Editor Neon.
-3. Ajouter `DATABASE_URL` dans les variables d’environnement.
+2. Exécuter une seule fois `database/schema.sql` dans le SQL Editor Neon.
+3. Ajouter la chaîne de connexion dans `DATABASE_URL`.
 
-## Variables privées Vercel
-Configurer les variables décrites dans `.env.example`. Ne jamais committer de secrets.
+Le schéma initialise les six boissons avec des prix provisoires de 100 FCFA. Chaque prix et chaque image sont indépendants et modifiables dans l'administration. Les frais de livraison restent à confirmer et ne sont pas ajoutés automatiquement au sous-total.
 
-## Paiements SasPay
-Le parcours prévu utilise l’API checkout SasPay `/api/v1/checkout-sessions/`, avec vérification serveur du webhook et relecture du statut chez SasPay avant de marquer une commande payée. Les clés et le secret de webhook sont requis avant activation du paiement en production.
+## Administration
+- Page privée : `/admin/login`
+- Le compte administrateur est défini par `ADMIN_EMAIL` et `ADMIN_PASSWORD_HASH`.
+- Le mot de passe est stocké sous forme de hash scrypt, jamais en clair.
+- Pour générer le hash localement avec Node.js :
+```bash
+node -e 'const c=require("crypto");const p=process.argv[1];const s=c.randomBytes(16).toString("hex");console.log("scrypt$"+s+"$"+c.scryptSync(p,s,64).toString("hex"))' 'VOTRE_MOT_DE_PASSE'
+```
+Copier uniquement la sortie dans la variable privée `ADMIN_PASSWORD_HASH` de Vercel.
 
-## Catalogue
-Les six produits initiaux sont insérés par `database/schema.sql`. Les tarifs sont provisoires et doivent être confirmés par l’administrateur. Les photos externes sont des illustrations et chaque produit garde sa propre image.
+L'administration actuelle permet de créer, modifier, activer et désactiver les produits, régler les prix de détail et de gros, changer l'adresse de la photo, consulter les commandes et faire évoluer leur statut de préparation/livraison.
+
+## Commandes et paiements
+- `/commander` : panier, coordonnées et choix du paiement.
+- `POST /api/orders` : calcule les tarifs côté serveur à partir du catalogue Neon.
+- `POST /api/saspay/start` : crée une session checkout.
+- `POST /api/saspay/callback` : vérifie la signature, puis relit le statut, le montant et la devise chez SasPay avant de marquer la commande payée.
+- Les paiements à la livraison et au retrait sont également proposés.
+
+Dans SasPay, configurer le webhook vers `https://VOTRE-DOMAINE/api/saspay/callback`. Le code attend l'événement `transaction.success` et les en-têtes `X-Webhook-Signature`, `X-Webhook-Timestamp`, `X-Webhook-Event`. Confirmer ces paramètres avec le tableau de bord marchand SasPay avant les paiements réels.
+
+## Variables Vercel
+Configurer les variables de `.env.example` dans Vercel. Ne jamais committer de secrets. Après ajout ou modification des variables, redéployer le projet.
+
+## Photos
+Les photos initiales sont des illustrations externes distinctes par boisson et ne prétendent pas représenter les bouteilles exactes de SnackbyMorayo. Les URL d'images sont remplaçables dans l'administration.
