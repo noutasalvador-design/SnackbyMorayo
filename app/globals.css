@@ -66,3 +66,6 @@ html[data-theme="dark"] .payment-options label{background:#202e27;border-color:#
 html[data-theme="dark"] .order-back{color:#d7e8d8}
 html[data-theme="dark"] .order-total{color:#c3cec5}
 @media(max-width:620px){.header-actions{gap:7px}.header-actions .theme-toggle{padding:9px 10px;font-size:0}.header-actions .theme-toggle span:first-child{font-size:18px}.header-actions>.btn{font-size:10px;padding:10px 11px}.order-topbar{gap:8px}.order-topbar .theme-toggle{font-size:10px;padding:9px 11px}}
+
+/* L'editeur admin et les champs du site */
+.admin-fields input[type=file]{padding:8px;background:#f8f8f2}.site-content{--forest:#163d32;--gold:#f4bd55;--coral:#bd6047;--cream:#fffaf1}.site-content .hero-visual{background-repeat:no-repeat;background-size:cover;background-position:center}.site-content .event-wrap>div:last-child{background-position:center;background-size:cover}
