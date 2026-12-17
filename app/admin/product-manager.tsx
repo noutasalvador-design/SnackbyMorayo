@@ -17,7 +17,7 @@ export default function ProductManager({initial}:{initial:Product[]}) {
     if(editing)setItems(p=>p.map(x=>x.id===editing?d.product:x));else setItems(p=>[...p,d.product]);
     setForm(empty);setEditing(null);setMessage("Produit enregistré.");
   }catch(e){setMessage(e instanceof Error?e.message:"Erreur.");}finally{setBusy(false);}}
-  function edit(p:Product){setEditing(p.id);setForm({...p,wholesale_price_xof:p.wholesale_price_xof??""});window.scrollTo({top:0,behavior:"smooth"});}
+  function edit(p:Product){setEditing(p.id);setForm({...p,retail_price_xof:p.retail_price_xof??"",wholesale_price_xof:p.wholesale_price_xof??""});window.scrollTo({top:0,behavior:"smooth"});}
   async function toggle(p:Product){const r=await fetch("/api/admin/products/"+p.id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({active:!p.active})});const d=await r.json();if(r.ok)setItems(xs=>xs.map(x=>x.id===p.id?d.product:x));}
   async function hide(p:Product){if(!confirm("Désactiver ce produit ?"))return;const r=await fetch("/api/admin/products/"+p.id,{method:"DELETE"});if(r.ok)setItems(xs=>xs.map(x=>x.id===p.id?{...x,active:false}:x));}
   return <div style={{display:"grid",gap:24}}>
@@ -28,7 +28,7 @@ export default function ProductManager({initial}:{initial:Product[]}) {
         <label>Identifiant URL<input required pattern="[a-z0-9-]+" value={form.slug} onChange={e=>update("slug",e.target.value)} placeholder="jus-ananas"/></label>
         <label className="wide">Description<textarea value={form.description} onChange={e=>update("description",e.target.value)}/></label>
         <label className="wide">Adresse de la photo<input value={form.image_url} onChange={e=>update("image_url",e.target.value)} placeholder="https://…"/></label>
-        <label>Prix détail (FCFA)<input type="number" min="0" required value={form.retail_price_xof} onChange={e=>update("retail_price_xof",e.target.value===""?"":Number(e.target.value))}/></label>
+        <label>Prix détail (FCFA)<input type="number" min="0" value={form.retail_price_xof} onChange={e=>update("retail_price_xof",e.target.value===""?"":Number(e.target.value))}/></label>
         <label>Prix gros (FCFA)<input type="number" min="0" value={form.wholesale_price_xof} onChange={e=>update("wholesale_price_xof",e.target.value)}/></label>
         <label>Quantité minimum gros<input type="number" min="1" value={form.wholesale_min_quantity} onChange={e=>update("wholesale_min_quantity",Number(e.target.value))}/></label>
         <label>Ordre d’affichage<input type="number" value={form.sort_order} onChange={e=>update("sort_order",Number(e.target.value))}/></label>
