@@ -24,6 +24,7 @@ export async function POST(request:Request) {
     const found=await client.query("select id,name,retail_price_xof,wholesale_price_xof,wholesale_min_quantity from products where id=any($1::uuid[]) and active=true",[ids]);
     if(found.rowCount!==ids.length) {await client.query("rollback");return NextResponse.json({ok:false,message:"Un produit n’est plus disponible."},{status:409});}
     const byId=new Map(found.rows.map((p:any)=>[p.id,p]));
+    if(found.rows.some((p:any)=>p.retail_price_xof===null && !(quantities[ids.indexOf(p.id)]>=p.wholesale_min_quantity && p.wholesale_price_xof!==null))) {await client.query("rollback");return NextResponse.json({ok:false,message:"Le prix de l’un des produits doit d’abord être défini par SnackbyMorayo."},{status:409});}
     const lines=items.map((item:any,i:number)=>{
       const p=byId.get(ids[i]) as any; const qty=quantities[i];
       const unit=qty>=p.wholesale_min_quantity&&p.wholesale_price_xof!==null?Number(p.wholesale_price_xof):Number(p.retail_price_xof);
