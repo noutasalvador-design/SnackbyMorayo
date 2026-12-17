@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import ThemeToggle from "./theme-toggle";
 
 const phone = "2290159778619";
 const tags:Record<string,string>={"jus-ananas":"FRUITÉ & ENSOLEILLÉ","jus-baobab":"SAVEUR LOCALE","jus-citron":"VIF & RAFRAÎCHISSANT","bissap":"DOUCEUR FLORALE","yaourt":"ONCTUEUX","jus-tamarin":"SAVEUR AUTHENTIQUE"};
@@ -22,7 +23,7 @@ export default async function Home() {
     <header>
       <a className="brand" href="#accueil"><div className="brandmark">M</div><div><div className="brandname">SnackbyMorayo</div><div className="brandtag">MADE IN BÉNIN · GOÛT AUTHENTIQUE</div></div></a>
       <nav className="nav"><a href="#accueil">Accueil</a><a href="#catalogue">Nos boissons</a><a href="#gros">Commandes en gros</a><a href="#ceremonies">Événements</a><a href="#livraison">Livraison</a><a href="/commander">Commander</a></nav>
-      <a className="btn" href="/commander">Composer ma commande ↗</a>
+      <div className="header-actions"><ThemeToggle/><a className="btn" href="/commander">Composer ma commande ↗</a></div>
     </header>
     <main>
       <section className="hero" id="accueil">
