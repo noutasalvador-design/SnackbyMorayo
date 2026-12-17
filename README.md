@@ -21,7 +21,7 @@ npm run build
 2. Exécuter une seule fois `database/schema.sql` dans le SQL Editor Neon.
 3. Ajouter la chaîne de connexion dans `DATABASE_URL`.
 
-Le schéma initialise les six boissons avec des prix provisoires de 100 FCFA. Chaque prix et chaque image sont indépendants et modifiables dans l'administration. Les frais de livraison restent à confirmer et ne sont pas ajoutés automatiquement au sous-total.
+Le schéma initialise les six boissons avec des prix non renseignés : aucun prix de 100 FCFA n’est attribué automatiquement à tous les produits. L’administrateur doit définir chaque tarif individuellement. La communication « à partir de 100 FCFA » reste le prix d’appel général. Chaque photo est également indépendante et modifiable dans l’administration. Les frais de livraison restent à confirmer et ne sont pas ajoutés automatiquement au sous-total.
 
 ## Administration
 - Page privée : `/admin/login`
