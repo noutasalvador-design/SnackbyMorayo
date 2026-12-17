@@ -1,15 +1,14 @@
+import { db } from "@/lib/db";
+
 const phone = "2290159778619";
-const products = [
-  { name:"Jus d’ananas", tag:"FRUITÉ & ENSOLEILLÉ", description:"Une saveur tropicale et généreuse, idéale pour une pause rafraîchissante.", image:"https://images.pexels.com/photos/5817623/pexels-photo-5817623.jpeg?auto=compress&dpr=1&h=750&w=1260", alt:"Jus de fruit frais" },
-  { name:"Jus de baobab", tag:"SAVEUR LOCALE", description:"Une boisson traditionnelle à la saveur douce et singulière.", image:"https://alikifood.com/cdn/shop/articles/c71470d4-7edc-47be-b071-9a76e9c9967d.png?v=1757515943", alt:"Boisson au baobab" },
-  { name:"Jus de citron", tag:"VIF & RAFRAÎCHISSANT", description:"Une note acidulée et fraîche pour les amateurs de sensations citronnées.", image:"https://images.pexels.com/photos/8679368/pexels-photo-8679368.jpeg?auto=compress&dpr=1&h=750&w=1260", alt:"Boisson citronnée" },
-  { name:"Bissap", tag:"DOUCEUR FLORALE", description:"La couleur intense et le goût délicatement acidulé de l’hibiscus.", image:"https://images.pexels.com/photos/19352808/pexels-photo-19352808/free-photo-of-close-up-of-a-drink.jpeg?auto=compress&dpr=1&h=750&w=1260", alt:"Boisson rouge à l’hibiscus" },
-  { name:"Yaourt", tag:"ONCTUEUX", description:"Une pause douce et crémeuse à savourer à tout moment.", image:"https://images.pexels.com/photos/10421049/pexels-photo-10421049.jpeg?auto=compress&dpr=1&h=750&w=1260", alt:"Yaourt frais" },
-  { name:"Jus de tamarin", tag:"SAVEUR AUTHENTIQUE", description:"Une saveur fruitée et acidulée qui rappelle les goûts d’ici.", image:"https://images.pexels.com/photos/34467107/pexels-photo-34467107/free-photo-of-refreshing-tamarind-juice-with-lime-on-wooden-tray.jpeg?auto=compress&dpr=1&h=750&w=1260", alt:"Jus de tamarin" }
-];
+const tags:Record<string,string>={"jus-ananas":"FRUITÉ & ENSOLEILLÉ","jus-baobab":"SAVEUR LOCALE","jus-citron":"VIF & RAFRAÎCHISSANT","bissap":"DOUCEUR FLORALE","yaourt":"ONCTUEUX","jus-tamarin":"SAVEUR AUTHENTIQUE"};
 const wa = (message:string) => `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const result=await db.query("select name,slug,description,image_url,retail_price_xof from products where active=true order by sort_order,id");
+  const products=result.rows;
   return <>
     <div className="topline">FABRIQUÉ AU BÉNIN · <strong>COMMANDES AU DÉTAIL ET EN GROS</strong> · LIVRAISON À PORTO-NOVO ET COTONOU</div>
     <header>
@@ -23,7 +22,7 @@ export default function Home() {
         <div className="hero-visual"><div className="hero-stamp"><span>100 F</span><small>À PARTIR DE</small></div></div>
       </section>
       <section className="section" id="catalogue"><div className="section-head"><div className="kicker">Le catalogue SnackbyMorayo</div><h2>Nos boissons, chacune sa saveur.</h2><p>Choisissez votre boisson préférée. Chaque produit possède sa propre fiche pour vous permettre de commander facilement.</p></div>
-        <div className="products">{products.map((p)=><article className="product" key={p.name}><div className="product-photo"><img loading="lazy" src={p.image} alt={p.alt}/><span className="tag">{p.tag}</span></div><div className="product-body"><h3>{p.name}</h3><p>{p.description}</p><div className="product-foot"><span className="price">À partir de 100 FCFA</span><a className="smallbtn" href="/commander">Commander</a></div></div></article>)}</div>
+        <div className="products">{products.map((p)=><article className="product" key={p.name}><div className="product-photo"><img loading="lazy" src={p.image} alt={p.name}/><span className="tag">{tags[p.slug] || "BOISSON SNACKBYMORAYO"}</span></div><div className="product-body"><h3>{p.name}</h3><p>{p.description}</p><div className="product-foot"><span className="price">{p.retail_price_xof===null?"Prix à confirmer":Number(p.retail_price_xof).toLocaleString("fr-FR")+" FCFA"}</span><a className="smallbtn" href="/commander">Commander</a></div></div></article>)}</div>
         <p className="notice">Photos d’illustration provenant de sites externes. Elles ne représentent pas nécessairement les bouteilles ou recettes exactes de SnackbyMorayo. Les tarifs précis et formats sont confirmés lors de la commande.</p>
       </section>
       <section className="section features"><div className="feature"><div className="feature-icon">🌿</div><h3>Fraîcheur</h3><p>Des boissons aux saveurs fruitées et authentiques.</p></div><div className="feature"><div className="feature-icon">🇧🇯</div><h3>Made in Bénin</h3><p>Une marque fière de ses saveurs locales.</p></div><div className="feature"><div className="feature-icon">📦</div><h3>Détail & gros</h3><p>Commandez selon vos besoins et vos quantités.</p></div><div className="feature"><div className="feature-icon">🚚</div><h3>Livraison</h3><p>Porto-Novo, Cotonou et environs.</p></div></section>
