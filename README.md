@@ -45,7 +45,7 @@ L'administration permet de modifier les textes de toutes les sections de la bout
 Dans SasPay, configurer le webhook vers `https://VOTRE-DOMAINE/api/saspay/callback`. Le code attend l'événement `transaction.success` et les en-têtes `X-Webhook-Signature`, `X-Webhook-Timestamp`, `X-Webhook-Event`. Confirmer ces paramètres avec le tableau de bord marchand SasPay avant les paiements réels.
 
 ## Variables Vercel
-Configurer les variables de `.env.example` dans Vercel. Pour le téléversement direct des photos, créer un stockage Vercel Blob depuis le tableau de bord Vercel et ajouter sa variable `BLOB_READ_WRITE_TOKEN`. Sans ce jeton, l'administrateur peut toujours coller une URL d'image hébergée ailleurs. Ne jamais committer de secrets. Après ajout ou modification des variables, redéployer le projet.
+Configurer les variables de `.env.example` dans Vercel. Pour le téléversement direct des photos, créer un stockage Vercel Blob depuis le tableau de bord Vercel et le connecter au projet. Vercel peut fournir l'authentification OIDC automatiquement ; si le stockage utilise un jeton classique, ajouter `BLOB_READ_WRITE_TOKEN` dans les variables du projet. Les images envoyées par le formulaire sont limitées à 4 Mo. L'administrateur peut aussi coller une URL d'image hébergée ailleurs. Ne jamais committer de secrets. Après ajout ou modification des variables, redéployer le projet.
 
 ## Photos
 Les photos initiales sont des illustrations externes distinctes par boisson et ne prétendent pas représenter les bouteilles exactes de SnackbyMorayo. Les URL d'images sont remplaçables dans l'administration.
