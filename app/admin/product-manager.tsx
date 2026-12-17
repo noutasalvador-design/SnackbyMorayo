@@ -17,6 +17,7 @@ export default function ProductManager({initial}:{initial:Product[]}) {
     if(editing)setItems(p=>p.map(x=>x.id===editing?d.product:x));else setItems(p=>[...p,d.product]);
     setForm(empty);setEditing(null);setMessage("Produit enregistré.");
   }catch(e){setMessage(e instanceof Error?e.message:"Erreur.");}finally{setBusy(false);}}
+  async function uploadPhoto(file?:File){if(!file)return;setMessage("Envoi de la photo…");const body=new FormData();body.set("file",file);try{const r=await fetch("/api/admin/upload",{method:"POST",body});const d=await r.json();if(!r.ok)throw new Error(d.message||"Envoi impossible.");update("image_url",d.url);setMessage("Photo envoyée. Enregistre le produit pour publier.");}catch(e){setMessage(e instanceof Error?e.message:"Envoi impossible.");}}
   function edit(p:Product){setEditing(p.id);setForm({...p,retail_price_xof:p.retail_price_xof??"",wholesale_price_xof:p.wholesale_price_xof??""});window.scrollTo({top:0,behavior:"smooth"});}
   async function toggle(p:Product){const r=await fetch("/api/admin/products/"+p.id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({active:!p.active})});const d=await r.json();if(r.ok)setItems(xs=>xs.map(x=>x.id===p.id?d.product:x));}
   async function hide(p:Product){if(!confirm("Désactiver ce produit ?"))return;const r=await fetch("/api/admin/products/"+p.id,{method:"DELETE"});if(r.ok)setItems(xs=>xs.map(x=>x.id===p.id?{...x,active:false}:x));}
@@ -27,7 +28,7 @@ export default function ProductManager({initial}:{initial:Product[]}) {
         <label>Nom<input required value={form.name} onChange={e=>update("name",e.target.value)}/></label>
         <label>Identifiant URL<input required pattern="[a-z0-9-]+" value={form.slug} onChange={e=>update("slug",e.target.value)} placeholder="jus-ananas"/></label>
         <label className="wide">Description<textarea value={form.description} onChange={e=>update("description",e.target.value)}/></label>
-        <label className="wide">Adresse de la photo<input value={form.image_url} onChange={e=>update("image_url",e.target.value)} placeholder="https://…"/></label>
+        <label className="wide">Photo du produit<input value={form.image_url} onChange={e=>update("image_url",e.target.value)} placeholder="Colle une URL d’image ou téléverse une photo"/><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>uploadPhoto(e.target.files?.[0])}/>{form.image_url&&<img src={form.image_url} alt="Aperçu du produit" style={{width:150,height:110,objectFit:"cover",borderRadius:10,marginTop:8}}/>}</label>
         <label>Prix détail (FCFA)<input type="number" min="0" value={form.retail_price_xof} onChange={e=>update("retail_price_xof",e.target.value===""?"":Number(e.target.value))}/></label>
         <label>Prix gros (FCFA)<input type="number" min="0" value={form.wholesale_price_xof} onChange={e=>update("wholesale_price_xof",e.target.value)}/></label>
         <label>Quantité minimum gros<input type="number" min="1" value={form.wholesale_min_quantity} onChange={e=>update("wholesale_min_quantity",Number(e.target.value))}/></label>
