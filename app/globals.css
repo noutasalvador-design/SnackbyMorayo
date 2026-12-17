@@ -30,3 +30,39 @@ footer{background:#102c25;color:#fff;padding:48px max(5vw,22px) 23px}.footer-gri
 .payment-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.payment-options label{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:14px;font-size:12px;font-weight:700;color:var(--forest);background:#fffdf9}.payment-options input{accent-color:var(--forest)}
 .order-whatsapp,.order-submit{width:100%;border:0;border-radius:13px;padding:17px 20px;font-weight:900;font-size:14px;cursor:pointer;transition:.2s}.order-whatsapp{background:#159b61;color:#fff;box-shadow:0 10px 22px #159b6128}.order-whatsapp:hover{background:#087a49;transform:translateY(-2px)}.order-whatsapp span{margin-left:8px}.order-submit{background:var(--forest);color:#fff}.order-submit:hover{background:var(--coral)}.order-whatsapp:disabled,.order-submit:disabled{opacity:.45;cursor:not-allowed;transform:none}.order-error,.order-success{padding:14px 16px;border-radius:12px;font-size:13px;line-height:1.6}.order-error{background:#fff0ed;color:#9d3326}.order-success{background:#eaf4e4;color:#245b34}.order-privacy{text-align:center;font-size:10px;color:var(--muted);margin:-5px 0 0}
 @media(max-width:620px){.order-page{padding:20px 12px 55px}.order-intro{padding:30px 23px;border-radius:22px}.order-intro:after{right:-5px;top:-22px;font-size:170px}.order-card{padding:22px 17px;border-radius:18px}.order-card h2{font-size:24px}.checkout-fields{grid-template-columns:1fr}.checkout-fields .wide{grid-column:auto}.payment-options{grid-template-columns:1fr}.order-product{gap:8px}.order-product strong{font-size:13px}.quantity-control input{width:72px}.order-perks{gap:7px}.order-perks span{font-size:10px}}
+
+/* Bascule claire / sombre, mémorisée dans le navigateur */
+.header-actions,.order-topbar{display:flex;align-items:center;gap:12px}.order-topbar{justify-content:space-between}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d9dfd6;border-radius:999px;background:#fff;color:#173b32;padding:10px 14px;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border .2s}
+.theme-toggle:hover{border-color:#bd6047;transform:translateY(-1px)}.theme-toggle span:first-child{font-size:17px;line-height:1}
+html[data-theme="dark"]{color-scheme:dark;--cream:#111a17;--paper:#1b2823;--ink:#edf3ec;--muted:#b2c0b6;--line:#34453c;--sage:#25372e}
+html[data-theme="dark"] body{background:#111a17;color:#edf3ec}
+html[data-theme="dark"] header{background:#17231e;border-color:#304238;box-shadow:0 6px 25px #0004}
+html[data-theme="dark"] .brandname{color:#f1f4e9}
+html[data-theme="dark"] .brandtag{color:#b1c0b4}
+html[data-theme="dark"] .nav a{color:#e7eee7}
+html[data-theme="dark"] .theme-toggle{background:#26372f;border-color:#506257;color:#fff}
+html[data-theme="dark"] .section{background:#111a17}
+html[data-theme="dark"] .section-head p,html[data-theme="dark"] .product p,html[data-theme="dark"] .notice{color:#b2c0b6}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] .product h3,html[data-theme="dark"] .feature h3{color:#f0f4e9}
+html[data-theme="dark"] .product{background:#1b2823;border-color:#34453c;box-shadow:0 12px 35px #0003}
+html[data-theme="dark"] .product-photo{background:#26372f}
+html[data-theme="dark"] .tag{background:#26372f;color:#f1f4e9}
+html[data-theme="dark"] .smallbtn{background:#31483b;color:#f3f5e9}
+html[data-theme="dark"] .features,html[data-theme="dark"] .delivery{background:#18251f}
+html[data-theme="dark"] .feature{background:#202e27;border-color:#394b40}
+html[data-theme="dark"] .feature-icon{background:#2a3a31;border-color:#45574b;color:#e6efda}
+html[data-theme="dark"] .event{background:#111a17}
+html[data-theme="dark"] .event-wrap>div:last-child{background:#202e27}
+html[data-theme="dark"] .event-wrap>div:last-child h2{color:#f1f4e9}
+html[data-theme="dark"] .event-wrap>div:last-child p{color:#c2cdc4}
+html[data-theme="dark"] .delivery p{color:#c2cdc4}
+html[data-theme="dark"] .order-page{background:radial-gradient(circle at 90% 0%,#34402f 0,transparent 30%),#111a17}
+html[data-theme="dark"] .order-card{background:#1b2823;border-color:#34453c;box-shadow:0 10px 28px #0003}
+html[data-theme="dark"] .order-card h2,html[data-theme="dark"] .order-product strong,html[data-theme="dark"] .checkout-fields label{color:#edf3ec}
+html[data-theme="dark"] .order-help,html[data-theme="dark"] .order-product small,html[data-theme="dark"] .order-fineprint,html[data-theme="dark"] .order-privacy{color:#b2c0b6}
+html[data-theme="dark"] .quantity-control input,html[data-theme="dark"] .checkout-fields input,html[data-theme="dark"] .checkout-fields select,html[data-theme="dark"] .checkout-fields textarea{background:#14201a;border-color:#45574b;color:#f1f4e9}
+html[data-theme="dark"] .payment-options label{background:#202e27;border-color:#45574b;color:#edf3ec}
+html[data-theme="dark"] .order-back{color:#d7e8d8}
+html[data-theme="dark"] .order-total{color:#c3cec5}
+@media(max-width:620px){.header-actions{gap:7px}.header-actions .theme-toggle{padding:9px 10px;font-size:0}.header-actions .theme-toggle span:first-child{font-size:18px}.header-actions>.btn{font-size:10px;padding:10px 11px}.order-topbar{gap:8px}.order-topbar .theme-toggle{font-size:10px;padding:9px 11px}}
