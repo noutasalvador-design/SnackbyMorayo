@@ -44,6 +44,6 @@ export default async function Home(){
    <section className="section delivery" id="livraison"><div className="kicker">{s.delivery_eyebrow}</div><h2>{s.delivery_title}</h2><p>Zones desservies : <strong>{s.delivery_zones}</strong><br/>{s.delivery_description}</p><a className="btn" href={wa("Bonjour SnackbyMorayo, je souhaite organiser une livraison.")}>{s.delivery_cta}</a></section>
   </main>
   <footer><div className="footer-grid"><div><div className="brand"><div className="brandmark">{s.brand_logo_image?<img src={s.brand_logo_image} alt={s.brand_name+" logo"} style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:15}}/>:"M"}</div><div><div className="brandname" style={{color:"#fff"}}>{s.brand_name}</div><div className="brandtag" style={{color:"#cbd8c5"}}>{s.brand_tag}</div></div></div><p>{s.footer_description}</p></div><div><h3>{s.footer_nav_title}</h3><p><a href="#catalogue">{s.nav_catalog}</a><br/><a href="#gros">{s.nav_bulk}</a><br/><a href="#ceremonies">{s.nav_events}</a><br/><a href="#livraison">{s.nav_delivery}</a></p></div><div><h3>{s.footer_contact_title}</h3><p>WhatsApp : <a href={wa("Bonjour SnackbyMorayo.")}>{s.contact_display}</a><br/>{s.delivery_zones}<br/>{s.footer_business_line}</p></div></div><div className="copyright"><span>{s.copyright}</span><span>{s.footer_tagline}</span></div></footer>
-  <a className="floating" href={wa("Bonjour SnackbyMorayo, je souhaite commander.")}>WhatsApp ↗</a>
+  <a className="floating" href={wa("Bonjour SnackbyMorayo, je souhaite commander.")}>{s.floating_cta}</a>
  </div>;
 }
