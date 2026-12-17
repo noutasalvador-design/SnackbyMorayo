@@ -9,7 +9,7 @@ create table if not exists products (
   slug text not null unique,
   description text not null default '',
   image_url text not null default '',
-  retail_price_xof integer not null default 100 check (retail_price_xof >= 0),
+  retail_price_xof integer check (retail_price_xof is null or retail_price_xof >= 0),
   wholesale_price_xof integer check (wholesale_price_xof is null or wholesale_price_xof >= 0),
   wholesale_min_quantity integer not null default 12 check (wholesale_min_quantity > 0),
   active boolean not null default true,
@@ -95,10 +95,10 @@ create index if not exists products_active_sort_idx on products(active, sort_ord
 
 insert into products (name,slug,description,image_url,retail_price_xof,wholesale_price_xof,sort_order)
 values
-('Jus d’ananas','jus-ananas','Une saveur tropicale et généreuse, idéale pour une pause rafraîchissante.','https://images.pexels.com/photos/5817623/pexels-photo-5817623.jpeg?auto=compress&dpr=1&h=750&w=1260',100,null,1),
-('Jus de baobab','jus-baobab','Une boisson traditionnelle à la saveur douce et singulière.','https://alikifood.com/cdn/shop/articles/c71470d4-7edc-47be-b071-9a76e9c9967d.png?v=1757515943',100,null,2),
-('Jus de citron','jus-citron','Une note acidulée et fraîche pour les amateurs de sensations citronnées.','https://images.pexels.com/photos/8679368/pexels-photo-8679368.jpeg?auto=compress&dpr=1&h=750&w=1260',100,null,3),
-('Bissap','bissap','La couleur intense et le goût délicatement acidulé de l’hibiscus.','https://images.pexels.com/photos/19352808/pexels-photo-19352808/free-photo-of-close-up-of-a-drink.jpeg?auto=compress&dpr=1&h=750&w=1260',100,null,4),
-('Yaourt','yaourt','Une pause douce et crémeuse à savourer à tout moment.','https://images.pexels.com/photos/10421049/pexels-photo-10421049.jpeg?auto=compress&dpr=1&h=750&w=1260',100,null,5),
-('Jus de tamarin','jus-tamarin','Une saveur fruitée et acidulée qui rappelle les goûts d’ici.','https://images.pexels.com/photos/34467107/pexels-photo-34467107/free-photo-of-refreshing-tamarind-juice-with-lime-on-wooden-tray.jpeg?auto=compress&dpr=1&h=750&w=1260',100,null,6)
+('Jus d’ananas','jus-ananas','Une saveur tropicale et généreuse, idéale pour une pause rafraîchissante.','https://images.pexels.com/photos/5817623/pexels-photo-5817623.jpeg?auto=compress&dpr=1&h=750&w=1260',null,null,1),
+('Jus de baobab','jus-baobab','Une boisson traditionnelle à la saveur douce et singulière.','https://alikifood.com/cdn/shop/articles/c71470d4-7edc-47be-b071-9a76e9c9967d.png?v=1757515943',null,null,2),
+('Jus de citron','jus-citron','Une note acidulée et fraîche pour les amateurs de sensations citronnées.','https://images.pexels.com/photos/8679368/pexels-photo-8679368.jpeg?auto=compress&dpr=1&h=750&w=1260',null,null,3),
+('Bissap','bissap','La couleur intense et le goût délicatement acidulé de l’hibiscus.','https://images.pexels.com/photos/19352808/pexels-photo-19352808/free-photo-of-close-up-of-a-drink.jpeg?auto=compress&dpr=1&h=750&w=1260',null,null,4),
+('Yaourt','yaourt','Une pause douce et crémeuse à savourer à tout moment.','https://images.pexels.com/photos/10421049/pexels-photo-10421049.jpeg?auto=compress&dpr=1&h=750&w=1260',null,null,5),
+('Jus de tamarin','jus-tamarin','Une saveur fruitée et acidulée qui rappelle les goûts d’ici.','https://images.pexels.com/photos/34467107/pexels-photo-34467107/free-photo-of-refreshing-tamarind-juice-with-lime-on-wooden-tray.jpeg?auto=compress&dpr=1&h=750&w=1260',null,null,6)
 on conflict (slug) do nothing;
