@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 
-type Product={id:string;name:string;slug:string;description:string;image_url:string;retail_price_xof:number;wholesale_price_xof:number|null;wholesale_min_quantity:number;active:boolean;sort_order:number};
-const empty={name:"",slug:"",description:"",image_url:"",retail_price_xof:100,wholesale_price_xof:"",wholesale_min_quantity:12,active:true,sort_order:10};
+type Product={id:string;name:string;slug:string;description:string;image_url:string;retail_price_xof:number|null;wholesale_price_xof:number|null;wholesale_min_quantity:number;active:boolean;sort_order:number};
+const empty={name:"",slug:"",description:"",image_url:"",retail_price_xof:"",wholesale_price_xof:"",wholesale_min_quantity:12,active:true,sort_order:10};
 export default function ProductManager({initial}:{initial:Product[]}) {
   const [items,setItems]=useState(initial);
   const [form,setForm]=useState<any>(empty);
@@ -28,14 +28,14 @@ export default function ProductManager({initial}:{initial:Product[]}) {
         <label>Identifiant URL<input required pattern="[a-z0-9-]+" value={form.slug} onChange={e=>update("slug",e.target.value)} placeholder="jus-ananas"/></label>
         <label className="wide">Description<textarea value={form.description} onChange={e=>update("description",e.target.value)}/></label>
         <label className="wide">Adresse de la photo<input value={form.image_url} onChange={e=>update("image_url",e.target.value)} placeholder="https://…"/></label>
-        <label>Prix détail (FCFA)<input type="number" min="0" required value={form.retail_price_xof} onChange={e=>update("retail_price_xof",Number(e.target.value))}/></label>
+        <label>Prix détail (FCFA)<input type="number" min="0" required value={form.retail_price_xof} onChange={e=>update("retail_price_xof",e.target.value===""?"":Number(e.target.value))}/></label>
         <label>Prix gros (FCFA)<input type="number" min="0" value={form.wholesale_price_xof} onChange={e=>update("wholesale_price_xof",e.target.value)}/></label>
         <label>Quantité minimum gros<input type="number" min="1" value={form.wholesale_min_quantity} onChange={e=>update("wholesale_min_quantity",Number(e.target.value))}/></label>
         <label>Ordre d’affichage<input type="number" value={form.sort_order} onChange={e=>update("sort_order",Number(e.target.value))}/></label>
       </div>
       <div style={{display:"flex",gap:10,alignItems:"center",marginTop:16,flexWrap:"wrap"}}><button className="btn" disabled={busy}>{busy?"Enregistrement…":editing?"Enregistrer les changements":"Ajouter au catalogue"}</button>{editing&&<button type="button" className="smallbtn" onClick={()=>{setEditing(null);setForm(empty)}}>Annuler</button>}{message&&<span style={{fontSize:13,color:"#245b34"}}>{message}</span>}</div>
     </form>
-    <section style={panel}><h2 style={heading}>Catalogue ({items.length})</h2><div style={{display:"grid",gap:12}}>{items.map(p=><article key={p.id} style={{display:"grid",gridTemplateColumns:"76px 1fr auto",gap:14,alignItems:"center",padding:"12px 0",borderBottom:"1px solid #e8e8dc"}}><img src={p.image_url} alt="" style={{width:76,height:66,objectFit:"cover",borderRadius:10,background:"#edf2df"}}/><div><strong>{p.name}</strong><div style={{fontSize:12,color:"#68736a",marginTop:4}}>{p.retail_price_xof.toLocaleString("fr-FR")} FCFA · {p.active?"Actif":"Désactivé"}</div></div><div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}><button className="smallbtn" onClick={()=>edit(p)}>Modifier</button><button className="smallbtn" onClick={()=>toggle(p)}>{p.active?"Désactiver":"Activer"}</button><button className="smallbtn" onClick={()=>hide(p)}>Masquer</button></div></article>)}</div></section>
+    <section style={panel}><h2 style={heading}>Catalogue ({items.length})</h2><div style={{display:"grid",gap:12}}>{items.map(p=><article key={p.id} style={{display:"grid",gridTemplateColumns:"76px 1fr auto",gap:14,alignItems:"center",padding:"12px 0",borderBottom:"1px solid #e8e8dc"}}><img src={p.image_url} alt="" style={{width:76,height:66,objectFit:"cover",borderRadius:10,background:"#edf2df"}}/><div><strong>{p.name}</strong><div style={{fontSize:12,color:"#68736a",marginTop:4}}>{p.retail_price_xof===null?"Prix à confirmer":p.retail_price_xof.toLocaleString("fr-FR")+" FCFA"} · {p.active?"Actif":"Désactivé"}</div></div><div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}><button className="smallbtn" onClick={()=>edit(p)}>Modifier</button><button className="smallbtn" onClick={()=>toggle(p)}>{p.active?"Désactiver":"Activer"}</button><button className="smallbtn" onClick={()=>hide(p)}>Masquer</button></div></article>)}</div></section>
   </div>;
 }
 const panel:React.CSSProperties={background:"#fff",padding:22,borderRadius:16,border:"1px solid #e8e8dc"};
