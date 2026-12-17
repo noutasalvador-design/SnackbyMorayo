@@ -22,20 +22,20 @@ export default async function Home(){
  return <div className="site-content" style={rootStyle}>
   <div className="topline">{s.top_line}</div>
   <header>
-   <a className="brand" href="#accueil"><div className="brandmark">M</div><div><div className="brandname">{s.brand_name}</div><div className="brandtag">{s.brand_tag}</div></div></a>
+   <a className="brand" href="#accueil"><div className="brandmark">{s.brand_logo_image?<img src={s.brand_logo_image} alt={s.brand_name+" logo"} style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:15}}/>:"M"}</div><div><div className="brandname">{s.brand_name}</div><div className="brandtag">{s.brand_tag}</div></div></a>
    <nav className="nav"><a href="#accueil">{s.nav_home}</a><a href="#catalogue">{s.nav_catalog}</a><a href="#gros">{s.nav_bulk}</a><a href="#ceremonies">{s.nav_events}</a><a href="#livraison">{s.nav_delivery}</a><a href="/commander">{s.nav_order}</a></nav>
-   <div className="header-actions"><ThemeToggle/><a className="btn" href="/commander">Composer ma commande ↗</a></div>
+   <div className="header-actions"><ThemeToggle/><a className="btn" href="/commander">{s.header_cta}</a></div>
   </header>
   <main>
    <section className="hero" id="accueil">
     <div className="hero-copy"><div className="eyebrow">{s.hero_eyebrow}</div><h1>{s.hero_title} <em>{s.hero_highlight}</em></h1><p>{s.hero_description}</p>
      <div className="hero-actions"><a className="btn gold" href="#catalogue">{s.hero_cta_catalog}</a><a className="btn ghost" href="/commander">{s.hero_cta_order}</a></div>
-     <div className="hero-note"><strong>{s.hero_price}</strong><br/>Vente en gros · Vente au détail · Commandes événementielles</div>
+     <div className="hero-note"><strong>{s.hero_price}</strong><br/>{s.hero_note}</div>
     </div>
-    <div className="hero-visual" style={s.hero_image?{backgroundImage:"linear-gradient(120deg,#163d32 0%,transparent 30%),url("+JSON.stringify(s.hero_image)+")"}:undefined}><div className="hero-stamp"><span>100 F</span><small>À PARTIR DE</small></div></div>
+    <div className="hero-visual" style={s.hero_image?{backgroundImage:"linear-gradient(120deg,#163d32 0%,transparent 30%),url("+JSON.stringify(s.hero_image)+")"}:undefined}><div className="hero-stamp"><span>{s.hero_stamp_value}</span><small>{s.hero_stamp_label}</small></div></div>
    </section>
    <section className="section" id="catalogue"><div className="section-head"><div className="kicker">{s.catalog_eyebrow}</div><h2>{s.catalog_title}</h2><p>{s.catalog_description}</p></div>
-    <div className="products">{result.rows.map((p:any)=><article className="product" key={p.id}><div className="product-photo"><img loading="lazy" src={p.image_url} alt={p.name}/><span className="tag">{tags[p.slug]||"BOISSON SNACKBYMORAYO"}</span></div><div className="product-body"><h3>{p.name}</h3><p>{p.description}</p><div className="product-foot"><span className="price">{p.retail_price_xof===null?"Prix à confirmer":Number(p.retail_price_xof).toLocaleString("fr-FR")+" FCFA"}</span><a className="smallbtn" href="/commander">Commander</a></div></div></article>)}</div>
+    <div className="products">{result.rows.map((p:any)=><article className="product" key={p.id}><div className="product-photo"><img loading="lazy" src={p.image_url} alt={p.name}/><span className="tag">{tags[p.slug]||"BOISSON SNACKBYMORAYO"}</span></div><div className="product-body"><h3>{p.name}</h3><p>{p.description}</p><div className="product-foot"><span className="price">{p.retail_price_xof===null?"Prix à confirmer":Number(p.retail_price_xof).toLocaleString("fr-FR")+" FCFA"}</span><a className="smallbtn" href="/commander">{s.product_cta}</a></div></div></article>)}</div>
     <p className="notice">{s.catalog_notice}</p>
    </section>
    <section className="section features">{features.map(([icon,title,description])=><div className="feature" key={title}><div className="feature-icon"><FeatureIcon kind={icon}/></div><h3>{s[title]}</h3><p>{s[description]}</p></div>)}</section>
@@ -43,7 +43,7 @@ export default async function Home(){
    <section className="section event" id="ceremonies"><div className="event-wrap"><div className="event-copy"><div className="kicker">{s.event_eyebrow}</div><h2>{s.event_title}</h2><p>{s.event_description}</p><p><strong>{s.event_highlight}</strong></p><a className="btn" href={wa("Bonjour SnackbyMorayo, je souhaite un devis pour un événement.")}>{s.event_cta}</a></div><div style={s.event_image?{backgroundImage:"linear-gradient(#173d2580,#173d2580),url("+JSON.stringify(s.event_image)+")",backgroundSize:"cover",backgroundPosition:"center"}:undefined}><h2>{s.event_side_title}</h2><p>{s.event_side_description}</p></div></div></section>
    <section className="section delivery" id="livraison"><div className="kicker">{s.delivery_eyebrow}</div><h2>{s.delivery_title}</h2><p>Zones desservies : <strong>{s.delivery_zones}</strong><br/>{s.delivery_description}</p><a className="btn" href={wa("Bonjour SnackbyMorayo, je souhaite organiser une livraison.")}>{s.delivery_cta}</a></section>
   </main>
-  <footer><div className="footer-grid"><div><div className="brand"><div className="brandmark">M</div><div><div className="brandname" style={{color:"#fff"}}>{s.brand_name}</div><div className="brandtag" style={{color:"#cbd8c5"}}>{s.brand_tag}</div></div></div><p>{s.footer_description}</p></div><div><h3>{s.footer_nav_title}</h3><p><a href="#catalogue">{s.nav_catalog}</a><br/><a href="#gros">{s.nav_bulk}</a><br/><a href="#ceremonies">{s.nav_events}</a><br/><a href="#livraison">{s.nav_delivery}</a></p></div><div><h3>{s.footer_contact_title}</h3><p>WhatsApp : <a href={wa("Bonjour SnackbyMorayo.")}>{s.contact_display}</a><br/>{s.delivery_zones}<br/>Commandes en gros et au détail</p></div></div><div className="copyright"><span>{s.copyright}</span><span>{s.footer_tagline}</span></div></footer>
+  <footer><div className="footer-grid"><div><div className="brand"><div className="brandmark">{s.brand_logo_image?<img src={s.brand_logo_image} alt={s.brand_name+" logo"} style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:15}}/>:"M"}</div><div><div className="brandname" style={{color:"#fff"}}>{s.brand_name}</div><div className="brandtag" style={{color:"#cbd8c5"}}>{s.brand_tag}</div></div></div><p>{s.footer_description}</p></div><div><h3>{s.footer_nav_title}</h3><p><a href="#catalogue">{s.nav_catalog}</a><br/><a href="#gros">{s.nav_bulk}</a><br/><a href="#ceremonies">{s.nav_events}</a><br/><a href="#livraison">{s.nav_delivery}</a></p></div><div><h3>{s.footer_contact_title}</h3><p>WhatsApp : <a href={wa("Bonjour SnackbyMorayo.")}>{s.contact_display}</a><br/>{s.delivery_zones}<br/>{s.footer_business_line}</p></div></div><div className="copyright"><span>{s.copyright}</span><span>{s.footer_tagline}</span></div></footer>
   <a className="floating" href={wa("Bonjour SnackbyMorayo, je souhaite commander.")}>WhatsApp ↗</a>
  </div>;
 }
