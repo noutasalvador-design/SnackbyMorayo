@@ -3,7 +3,7 @@
 
 create extension if not exists pgcrypto;
 
-create table if not exists products (
+create table if not exists site_settings (\n  id integer primary key default 1 check (id=1),\n  settings jsonb not null default '{}'::jsonb,\n  updated_at timestamptz not null default now()\n);\n\ncreate table if not exists products (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   slug text not null unique,
