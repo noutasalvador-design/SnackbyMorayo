@@ -14,7 +14,7 @@ export async function PATCH(request: Request, context: Context) {
     const sets: string[] = [];
     for (const field of fields) {
       if (Object.prototype.hasOwnProperty.call(b, field)) {
-        values.push(b[field] === "" && field === "wholesale_price_xof" ? null : b[field]);
+        values.push(b[field] === "" && (field === "retail_price_xof" || field === "wholesale_price_xof") ? null : b[field]);
         sets.push(field + "=$" + values.length);
       }
     }
