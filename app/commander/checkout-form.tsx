@@ -12,7 +12,7 @@ export default function CheckoutForm({products}:{products:Product[]}){
   if(!chosen.length){setError("Ajoute au moins une boisson au panier.");return;}
   if(!form.customer_name.trim()||!form.customer_phone.trim()||!form.delivery_address.trim()){setError("Renseigne ton nom, ton téléphone et ton adresse de livraison.");return;}
   const lines=chosen.map(p=>"- "+p.name+" : "+p.quantity+" unité(s)"+(p.unit===null?" (prix à confirmer)":" — "+p.line.toLocaleString("fr-FR")+" FCFA"));
-  const message=["Bonjour SnackbyMorayo, je souhaite passer une commande.", "", "PRODUITS :", ...lines, "", "INFORMATIONS CLIENT :", "Nom : "+form.customer_name, "Téléphone : "+form.customer_phone, "Ville : "+form.delivery_city, "Adresse de livraison : "+form.delivery_address, "Précisions : "+(form.delivery_note||"Aucune"), "", "Merci de me confirmer la disponibilité, le montant et les frais de livraison."].join("\\n");
+  const message=["Bonjour SnackbyMorayo, je souhaite passer une commande.", "", "PRODUITS :", ...lines, "", "INFORMATIONS CLIENT :", "Nom : "+form.customer_name, "Téléphone : "+form.customer_phone, "Ville : "+form.delivery_city, "Adresse de livraison : "+form.delivery_address, "Précisions : "+(form.delivery_note||"Aucune"), "", "Merci de me confirmer la disponibilité, le montant et les frais de livraison."].join("\n");
   window.open("https://wa.me/2290159778619?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
  }
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setDone("");try{
