@@ -1,12 +1,12 @@
 import { db } from "@/lib/db";
 
 export const defaultSiteSettings: Record<string, string> = {
-  brand_name: "SnackbyMorayo", brand_tag: "MADE IN BÉNIN · GOÛT AUTHENTIQUE",
+  brand_name: "SnackbyMorayo", brand_logo_image: "", header_cta: "Composer ma commande ↗", product_cta: "Commander", floating_cta: "WhatsApp ↗", brand_tag: "MADE IN BÉNIN · GOÛT AUTHENTIQUE",
   top_line: "FABRIQUÉ AU BÉNIN · COMMANDES EN GROS ET AU DÉTAIL · LIVRAISON À PORTO-NOVO ET COTONOU",
   nav_home: "Accueil", nav_catalog: "Nos boissons", nav_bulk: "Commandes en gros", nav_events: "Événements", nav_delivery: "Livraison", nav_order: "Commander",
   hero_eyebrow: "BOISSONS FRAÎCHES · SAVEURS DU BÉNIN", hero_title: "La différence se trouve", hero_highlight: "dans le goût.",
   hero_description: "Découvrez les saveurs de SnackbyMorayo : des boissons inspirées des fruits et traditions du Bénin, préparées pour accompagner vos journées et vos moments de partage.",
-  hero_cta_catalog: "Découvrir les boissons ↓", hero_cta_order: "Composer ma commande", hero_price: "Dès 100 FCFA", hero_image: "https://images.pexels.com/photos/5817623/pexels-photo-5817623.jpeg?auto=compress&dpr=1&h=900&w=1400",
+  hero_cta_catalog: "Découvrir les boissons ↓", hero_cta_order: "Composer ma commande", hero_price: "Dès 100 FCFA", hero_stamp_value: "100 F", hero_stamp_label: "À PARTIR DE", hero_note: "Vente en gros · Vente au détail · Commandes événementielles", hero_image: "https://images.pexels.com/photos/5817623/pexels-photo-5817623.jpeg?auto=compress&dpr=1&h=900&w=1400",
   catalog_eyebrow: "Le catalogue SnackbyMorayo", catalog_title: "Nos boissons, chacune sa saveur.",
   catalog_description: "Jus d’ananas, bissap, baobab, citron, tamarin et yaourt : composez votre sélection, du petit achat aux grandes quantités.",
   catalog_notice: "Photos d’illustration. Les tarifs précis et formats sont confirmés lors de la commande.",
@@ -24,9 +24,9 @@ export const defaultSiteSettings: Record<string, string> = {
   feature2_title: "Made in Bénin", feature2_description: "Une marque fière de ses saveurs locales.",
   feature3_title: "Détail & gros", feature3_description: "Commandez selon vos besoins et vos quantités.",
   feature4_title: "Livraison", feature4_description: "Porto-Novo, Cotonou et environs.",
-  footer_description: "La différence se trouve dans le goût. Des jus naturels et savoureux.",
+  footer_description: "La différence se trouve dans le goût. Des jus naturels et savoureux.", footer_business_line: "Commandes en gros et au détail",
   footer_nav_title: "Navigation", footer_contact_title: "Contact", footer_tagline: "La différence se trouve dans le goût.",
-  whatsapp_phone: "2290159778619", contact_display: "01 59 77 86 19", copyright: "© 2026 SnackbyMorayo. Tous droits réservés.",
+  order_title_line1: "Votre sélection,", order_title_line2: "à votre façon.", order_description: "Commandez au détail ou en gros, renseignez votre adresse et votre téléphone, puis envoyez le récapitulatif directement sur WhatsApp.", order_perk1: "Dès 100 FCFA", order_perk2: "Gros & détail", order_perk3: "Livraison à domicile", whatsapp_phone: "2290159778619", contact_display: "01 59 77 86 19", copyright: "© 2026 SnackbyMorayo. Tous droits réservés.",
   color_forest: "#163d32", color_gold: "#f4bd55", color_coral: "#bd6047", color_cream: "#fffaf1"
 };
 
